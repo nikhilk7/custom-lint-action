@@ -1,0 +1,17 @@
+name: Custom Lint Action (Assignment-3)
+
+description: Run Maven Checkstyle Linting
+
+runs:
+  using: composite
+
+  steps:
+    - name: Setup Java 17
+      uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: 17
+
+    - name: Run Checkstyle
+      shell: bash
+      run: ./mvnw checkstyle:check
